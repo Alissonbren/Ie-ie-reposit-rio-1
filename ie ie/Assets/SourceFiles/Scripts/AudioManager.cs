@@ -2,7 +2,12 @@ using UnityEngine;
 using System.Collections.Generic;
 public class AudioManager : MonoBehaviour
 {
+    // existing lowercase field (kept for compatibility)
     public static AudioManager instance;
+
+    // Public property with the expected PascalCase name so other scripts
+    // referencing AudioManager.Instance will compile and continue to work.
+    public static AudioManager Instance => instance;
 
     private AudioSource systemsource;
     private List<AudioSource> activeSources;
@@ -94,6 +99,23 @@ public class AudioManager : MonoBehaviour
         source.PlayOneShot(clip);
     }
     #endregion audio3d
+
+    // Compatibility wrappers (PascalCase) so other scripts that follow
+    // C# naming conventions can call methods like Play/Stop/Pause/Resume.
+    // These simply forward to the existing implementations below.
+    public void Play(AudioClip clip) => play(clip);
+    public void Play(AudioClip clip, AudioSource source) => play(clip, source);
+    public void PlayOneShot(AudioClip clip) => playoneshot(clip);
+    public void PlayOneShot(AudioClip clip, AudioSource source) => playoneshot(clip, source);
+
+    public void Stop() => stop();
+    public void Stop(AudioSource source) => stop(source);
+
+    public void Pause() => pause();
+    public void Pause(AudioSource source) => pause(source);
+
+    public void Resume() => resume();
+    public void Resume(AudioSource source) => resume(source);
 
 // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
